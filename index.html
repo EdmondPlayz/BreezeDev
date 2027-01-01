@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08080b" />
+  <meta name="description" content="BreezeDev Studio — a browser-based non-linear video editor with Resolve, Premiere, Final Cut, Avid and CapCut workflows, real video export and FFmpeg command generation." />
+  <meta name="author" content="BreezeDev" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BreezeDev Studio — Browser NLE" />
+  <meta property="og:description" content="Every major NLE workflow in one browser studio. Edit, colour, mix and export without installing anything." />
+  <meta property="og:site_name" content="BreezeDev Studio" />
+  <link rel="author" href="humans.txt" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>BreezeDev Studio — Browser NLE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238aa6ff'/%3E%3Cstop offset='1' stop-color='%23a06bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Crect x='9' y='9' width='14' height='14' rx='4' fill='%2308080b'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <meta name="msapplication-config" content="browserconfig.xml" />
+  <meta name="msapplication-TileColor" content="#08080b" />
+  <meta name="msapplication-TileImage" content="mstile-150.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BreezeDev" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="skin-capcut">
+
+  <!-- SITE NAV -->
+  <header class="site-nav" id="siteNav">
+    <a class="site-brand" href="#top" aria-label="BreezeDev Studio home">
+      <span class="logo-dot"></span>
+      <span>BreezeDev <span class="pro-badge">STUDIO</span></span>
+    </a>
+    <nav class="site-links" aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="site-actions">
+      <button class="btn-tool theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">🌙</button>
+      <button class="btn-tool" id="siteSignIn" type="button">Sign in</button>
+      <button class="btn-tool install-btn" id="installBtn" type="button" hidden>Install app</button>
+      <button class="btn-primary" id="siteLaunch" type="button">Open Studio</button>
+    </div>
+  </header>
+
+  <!-- AUTH GATE -->
+  <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="logo-dot"></span>
+        <span>BreezeDev <span class="pro-badge">ALL-NLE</span></span>
+      </div>
+      <h1 id="authTitle" class="auth-title">Sign in to BreezeDev Studio</h1>
+      <p class="auth-sub">Your projects, media bins and render queue stay on this device.</p>
+
+      <div class="auth-providers">
+        <button class="auth-provider" data-provider="google" type="button">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.7 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 7.1-10.4 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.8 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+        <button class="auth-provider" data-provider="microsoft" type="button">
+          <svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M12 1h10v10H12z"/><path fill="#00A4EF" d="M1 12h10v10H1z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg>
+          <span>Continue with Microsoft</span>
+        </button>
+      </div>
+
+      <div class="auth-divider"><span>or use your email</span></div>
+
+      <form class="auth-form" id="authForm" novalidate>
+        <label class="auth-field">
+          <span>Email address</span>
+          <input type="email" id="authEmail" name="email" autocomplete="email" placeholder="you@studio.com" required />
+        </label>
+        <label class="auth-field">
+          <span>Password</span>
+          <input type="password" id="authPassword" name="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required />
+        </label>
+        <label class="auth-remember">
+          <input type="checkbox" id="authRemember" checked />
+          <span>Remember me on this device</span>
+        </label>
+        <p class="auth-error" id="authError" role="alert" hidden></p>
+        <button class="btn-primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="authSwitchText">New to BreezeDev?</span>
+        <button type="button" class="auth-link" id="authSwitchBtn">Create an account</button>
+      </p>
+      <div class="oauth-block">
+        <button type="button" class="auth-link oauth-toggle" id="oauthToggle">Set up Google / Microsoft sign-in</button>
+        <div class="oauth-panel" id="oauthPanel" hidden>
+          <p class="oauth-hint">Paste a public (SPA) client ID for each provider. Redirect URI to allow in the provider console:</p>
+          <code class="oauth-uri" id="oauthRedirectUri"></code>
+          <label class="auth-field"><span>Google client ID</span><input type="text" data-oauth="google" placeholder="1234-abc.apps.googleusercontent.com" autocomplete="off" /></label>
+          <label class="auth-field"><span>Microsoft client ID</span><input type="text" data-oauth="microsoft" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off" /></label>
+          <button type="button" class="btn-primary oauth-save" id="oauthSave">Save client IDs</button>
+          <p class="oauth-note" id="oauthNote"></p>
+        </div>
+      </div>
+      <p class="auth-foot">By continuing you agree to the studio terms. Accounts and tokens are stored in this browser only.</p>
+      <button type="button" class="auth-skip" id="authSkipBtn">Continue without an account</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <span>BreezeDev</span>
+      <span class="pro-badge">ALL-NLE</span>
+    </div>
+    <input id="projectName" class="project-input" value="Untitled Project" />
+    <div class="topbar-actions">
+      <select id="nleSkinSelect" class="top-select" title="Workflow Profile">
+        <option value="resolve">Resolve Mode</option>
+        <option value="capcut">CapCut Mode</option>
+        <option value="premiere">Premiere Mode</option>
+        <option value="fcp">Final Cut Mode</option>
+        <option value="avid">Avid Mode</option>
+      </select>
+      <select id="aspectSelect" class="top-select" title="Timeline Aspect Ratio">
+        <option value="16:9">16:9 (1280×720)</option>
+        <option value="9:16">9:16 (720×1280)</option>
+        <option value="1:1">1:1 (1080×1080)</option>
+      </select>
+      <button id="proxyBtn" class="btn-tool">Proxy: OFF</button>
+      <button id="saveProjBtn" class="btn-tool">Save Draft</button>
+      <label class="btn-tool" style="cursor:pointer;">
+        Load Draft
+        <input type="file" id="loadProjInput" accept=".json" hidden />
+      </label>
+      <button id="topExportBtn" class="btn-primary">Export</button>
+      <span id="exportStatus" class="status-text"></span>
+      <span id="creditChip" class="credit-chip" title="Export credits">10 credits</span>
+      <button id="accountBtn" class="account-chip" type="button" title="Account">
+        <span class="account-avatar" id="accountAvatar">?</span>
+        <span class="account-name" id="accountName">Sign in</span>
+      </button>
+      <div id="accountMenu" class="account-menu" hidden></div>
+    </div>
+  </header>
+
+  <main class="pages-container">
+    <!-- HOME -->
+    <section id="page-home" class="page-view active">
+      <div class="landing" id="top">
+        <section class="landing-hero">
+          <div class="landing-hero-copy">
+            <span class="home-kicker">BreezeDev Studio • Browser NLE</span>
+            <h1>Edit like a studio.<br /><span class="grad-text">Right in your browser.</span></h1>
+            <p class="landing-lede">A full non-linear editor with Resolve-style rooms, Premiere nesting, Final Cut magnetic snapping, Avid card manifests and CapCut presets — no install, no render farm, no subscription to start.</p>
+            <div class="landing-cta">
+              <button class="btn-primary landing-btn" id="landingLaunch" type="button">Open the Studio</button>
+              <a class="btn-control landing-btn" href="#features">See what's inside</a>
+            </div>
+            <div class="home-stats">
+              <span class="stat-chip"><strong>10</strong> rooms</span>
+              <span class="stat-chip"><strong>5</strong> NLE skins</span>
+              <span class="stat-chip"><strong>6</strong> export formats</span>
+              <span class="stat-chip"><strong>0</strong> installs</span>
+            </div>
+          </div>
+          <div class="landing-hero-art" aria-hidden="true">
+            <div class="art-window">
+              <div class="art-bar"><span></span><span></span><span></span></div>
+              <div class="art-stage"><div class="art-play">▶</div></div>
+              <div class="art-timeline">
+                <div class="art-track"><i style="width:38%"></i><i style="width:22%"></i></div>
+                <div class="art-track"><i style="width:26%"></i><i style="width:44%"></i></div>
+                <div class="art-track"><i style="width:60%"></i></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="landing-section" id="features">
+          <div class="section-head">
+            <span class="home-kicker">Features</span>
+            <h2>Everything a cutting room needs</h2>
+            <p class="hint">Ten rooms, one timeline, zero installs. Every panel is wired to the same project state.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card"><div class="feature-ico">🎬</div><h3>Multi-track timeline</h3><p>Video, text, subtitle and audio lanes with drag, trim, split, ripple delete, nesting and magnetic snapping.</p></article>
+            <article class="feature-card"><div class="feature-ico">🎨</div><h3>Colour &amp; scopes</h3><p>Lift, gamma, gain and offset wheels with live RGB scopes and a full filter stack per clip.</p></article>
+            <article class="feature-card"><div class="feature-ico">🎧</div><h3>Fairlight mixer</h3><p>Per-clip volume, mute, LUFS readout and a metered console for balancing a mix.</p></article>
+            <article class="feature-card"><div class="feature-ico">🧩</div><h3>Fusion nodes</h3><p>Toggle MediaIn, ColorCorrect, Glow, Sharpen and Text+ nodes to build a look.</p></article>
+            <article class="feature-card"><div class="feature-ico">📤</div><h3>Real export</h3><p>MediaRecorder video capture, direct WAV audio and generated FFmpeg / Shutter Encoder commands.</p></article>
+            <article class="feature-card"><div class="feature-ico">🎛️</div><h3>Five NLE skins</h3><p>Resolve, CapCut, Premiere, Final Cut and Avid workflows — each with its own accent and defaults.</p></article>
+          </div>
+        </section>
+
+        <section class="landing-section" id="workflow">
+          <div class="section-head">
+            <span class="home-kicker">Workflow</span>
+            <h2>From card to delivery in four moves</h2>
+          </div>
+          <ol class="workflow-steps">
+            <li><span class="step-num">1</span><div><h3>Import</h3><p>Drop video, audio or stills into the Media room and organise them into bins.</p></div></li>
+            <li><span class="step-num">2</span><div><h3>Cut</h3><p>Send clips to the timeline, trim and split, then snap everything into place.</p></div></li>
+            <li><span class="step-num">3</span><div><h3>Grade &amp; mix</h3><p>Colour wheels, filters, Fusion nodes and the Fairlight console for the final look and sound.</p></div></li>
+            <li><span class="step-num">4</span><div><h3>Deliver</h3><p>Export WebM, MP4, WAV, H.264, ProRes or DNxHR — or copy the FFmpeg command for a local render.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="landing-section" id="pricing">
+          <div class="section-head">
+            <span class="home-kicker">Pricing</span>
+            <h2>Free to start. No card required.</h2>
+            <p class="hint">BreezeDev Studio runs entirely in your browser — your projects and media never leave this device.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="price-card">
+              <h3>Studio</h3>
+              <div class="price">£0<span>/forever</span></div>
+              <p class="price-note">No card required, free forever.</p>
+              <ul>
+                <li>All 10 rooms</li>
+                <li>All 5 NLE skins</li>
+                <li>Browser video &amp; WAV export</li>
+                <li>FFmpeg command generation</li>
+                <li>Local projects &amp; drafts</li>
+              </ul>
+              <button class="btn-primary full-width" id="priceLaunch" type="button">Open the Studio</button>
+            </article>
+            <article class="price-card price-card--pro">
+              <h3>Studio Pro <span class="pro-badge">SOON</span></h3>
+              <div class="price">£5.99<span>/month</span></div>
+              <p class="price-note">Billed monthly, cancel anytime.</p>
+              <ul>
+                <li>Everything in Studio</li>
+                <li>Cloud project sync</li>
+                <li>Team bins &amp; shared media</li>
+                <li>Priority render queue</li>
+                <li>Email support</li>
+              </ul>
+              <button class="btn-control full-width" id="proNotifyBtn" type="button" disabled>Coming soon</button>
+              <p class="price-note price-note--fine">Subscriptions aren't open yet — no payment is taken.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="landing-section" id="faq">
+          <div class="section-head">
+            <span class="home-kicker">FAQ</span>
+            <h2>Questions, answered</h2>
+          </div>
+          <div class="faq-list">
+            <details><summary>Does it install anything?</summary><p>No. BreezeDev Studio is a single web app — open it in Edge, Chrome or Firefox and start editing.</p></details>
+            <details><summary>Where are my projects stored?</summary><p>In this browser's local storage. Drafts can be exported as .json and reopened on another machine.</p></details>
+            <details><summary>What can I export?</summary><p>WebM VP9 and MP4 directly from the browser, WAV audio, plus FFmpeg commands for H.264, ProRes and DNxHR.</p></details>
+            <details><summary>Do I need an account?</summary><p>No — you can continue without one. Signing in keeps your name and avatar on the project.</p></details>
+          </div>
+        </section>
+
+        <section class="landing-section" id="contact">
+          <div class="section-head">
+            <span class="home-kicker">Contact</span>
+            <h2>Talk to the studio</h2>
+            <p class="hint">Questions, bug reports or a feature request — send it over and we'll get back to you.</p>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="contact-row">
+              <label class="auth-field">
+                <span>Your name</span>
+                <input type="text" id="contactName" name="name" autocomplete="name" placeholder="Alex Rivera" required />
+              </label>
+              <label class="auth-field">
+                <span>Email address</span>
+                <input type="email" id="contactEmail" name="email" autocomplete="email" placeholder="you@studio.com" required />
+              </label>
+            </div>
+            <label class="auth-field">
+              <span>Subject</span>
+              <select id="contactSubject" name="subject" required>
+                <option value="">Choose a topic…</option>
+                <option value="general">General question</option>
+                <option value="bug">Bug report</option>
+                <option value="feature">Feature request</option>
+                <option value="billing">Billing</option>
+              </select>
+            </label>
+            <label class="auth-field">
+              <span>Message</span>
+              <textarea id="contactMessage" name="message" rows="5" placeholder="Tell us what you need…" required></textarea>
+            </label>
+            <p class="auth-error" id="contactError" role="alert" hidden></p>
+            <p class="contact-success" id="contactSuccess" role="status" hidden></p>
+            <div class="contact-actions">
+              <button class="btn-primary" id="contactSubmit" type="submit">Send message</button>
+              <span class="hint contact-note">We reply within two working days.</span>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div class="home-shell">
+        <div class="home-hero home-hero--compact">
+          <div>
+            <span class="home-kicker">Studio Dashboard</span>
+            <h1>Your projects, rooms and render queue.</h1>
+            <p class="hint">Resolve rooms, Premiere nesting &amp; Lumetri, Final Cut magnetic snap, Avid sync/card manifests, CapCut/VN presets, Kdenlive/Shotcut filters, LumaFusion ratios, and FFmpeg/Shutter Encoder scripts.</p>
+          </div>
+          <div class="home-cta-row">
+            <button id="homeNew169Btn" class="btn-primary">+ New 16:9 Project</button>
+            <button id="homeNew916Btn" class="btn-control">+ New 9:16 Short</button>
+            <label class="btn-control" style="cursor:pointer;">
+              Open Draft (.json)
+              <input type="file" id="homeLoadInput" accept=".json" hidden />
+            </label>
+            <button id="homeExportBtn" class="btn-control">Export Video</button>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-card">
+            <h3>Recent Projects</h3>
+            <div id="recentProjectsList" class="list-stack"></div>
+          </div>
+          <div class="home-card">
+            <h3>Quick Rooms</h3>
+            <div class="room-tiles">
+              <button class="room-tile" data-jump="media"><strong>Media</strong><span>Bins, sync &amp; card backup</span></button>
+              <button class="room-tile" data-jump="cut"><strong>Cut</strong><span>Source tape &amp; fast cuts</span></button>
+              <button class="room-tile" data-jump="edit"><strong>Edit</strong><span>Multi-track &amp; FX</span></button>
+              <button class="room-tile" data-jump="fusion"><strong>Fusion</strong><span>Node VFX &amp; Text+</span></button>
+              <button class="room-tile" data-jump="color"><strong>Color</strong><span>Wheels &amp; RGB scopes</span></button>
+              <button class="room-tile" data-jump="fairlight"><strong>Fairlight</strong><span>Mixer &amp; LUFS</span></button>
+              <button class="room-tile" data-jump="photo"><strong>Photo</strong><span>RAW &amp; stills</span></button>
+              <button class="room-tile" data-jump="deliver"><strong>Deliver</strong><span>Video export &amp; FFmpeg</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section id="page-media" class="page-view">
+      <aside class="panel">
+        <h3>Bins</h3>
+        <div id="binList" class="list-stack"></div>
+        <div class="row-gap">
+          <input id="newBinInput" type="text" placeholder="New bin name..." class="mini-input" />
+          <button id="addBinBtn" class="btn-tool">+</button>
+        </div>
+        <hr class="divider" />
+        <label class="import-box">
+          <input type="file" id="mediaPageUpload" accept="video/*,audio/*,image/*" multiple hidden />
+          + Import Footage
+        </label>
+        <button id="autoSyncBtn" class="btn-control full-width">🔄 Auto-Sync Audio/Video</button>
+        <button id="backupCardBtn" class="btn-control full-width" style="margin-top:6px;">💾 Backup Card Manifest</button>
+      </aside>
+      <div class="panel-center">
+        <h3>Bin Contents</h3>
+        <div id="mediaGrid" class="media-grid"></div>
+      </div>
+      <aside class="panel">
+        <h3>Metadata</h3>
+        <div id="metaEmpty" class="hint">Select a media item to edit tags &amp; metadata.</div>
+        <div id="metaForm" hidden>
+          <div class="control-group"><label>Clip Name</label><input id="metaName" type="text" /></div>
+          <div class="control-group"><label>Bin</label><select id="metaBin"></select></div>
+          <div class="control-group"><label>Tags</label><input id="metaTags" type="text" /></div>
+          <div class="control-group"><label>Notes</label><textarea id="metaNotes" rows="3"></textarea></div>
+          <button id="addToTimelineBtn" class="btn-primary full-width">Send to Timeline</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- CUT -->
+    <section id="page-cut" class="page-view">
+      <div class="cut-top">
+        <aside class="panel">
+          <h3>Source Tape / Sync Bin</h3>
+          <div id="sourceTapeList" class="list-stack"></div>
+        </aside>
+        <div class="preview-area">
+          <div class="canvas-wrapper"><canvas id="cutPreviewMirror" width="1280" height="720"></canvas></div>
+          <div class="player-controls">
+            <button id="cutPlayBtn" class="btn-control">▶ Play</button>
+            <button id="cutSmartSplitBtn" class="btn-control">✂ Smart Cut</button>
+            <button id="cutAppendBtn" class="btn-primary">+ Append Selected</button>
+          </div>
+        </div>
+      </div>
+      <div class="cut-bottom">
+        <div class="dual-label">Full Overview Timeline</div>
+        <div id="cutOverviewTrack" class="cut-overview-track"></div>
+      </div>
+    </section>
+
+    <!-- EDIT -->
+    <section id="page-edit" class="page-view">
+      <div class="workspace">
+        <aside class="panel media-panel">
+          <h3>Media Library</h3>
+          <label class="import-box">
+            <input type="file" id="videoUpload" accept="video/*,audio/*,image/*" multiple hidden />
+            + Import Video / Audio / Image
+          </label>
+          <div id="mediaList" class="media-list"></div>
+        </aside>
+
+        <section class="preview-area">
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="previewCanvas" width="1280" height="720"></canvas>
+            <div id="textOverlay" class="text-overlay" contenteditable="true" hidden>BreezeDev Text</div>
+          </div>
+          <div class="player-controls">
+            <button id="playPauseBtn" class="btn-control" title="Play / Pause (Space)">▶ Play</button>
+            <button id="stopBtn" class="btn-control" title="Stop">⏹ Stop</button>
+            <span id="timeDisplay" class="time-readout">00:00.0 / 00:00.0</span>
+            <label class="zoom-label">Zoom <input type="range" id="zoomSlider" min="30" max="180" value="80" /></label>
+          </div>
+        </section>
+
+        <aside class="panel inspector-panel">
+          <h3>Inspector</h3>
+          <div id="noSelectionHint" class="hint">Select a clip on the timeline to edit properties.</div>
+          <div id="inspectorControls" hidden>
+            <div class="control-group"><label>Speed <span id="speedVal">1.0x</span></label><input type="range" id="speedRange" min="0.25" max="3" step="0.25" value="1" /></div>
+            <div class="control-group"><label>Volume <span id="volumeVal">100%</span></label><input type="range" id="volumeRange" min="0" max="150" value="100" /></div>
+            <div class="control-group"><button id="muteBtn" class="btn-control full-width">Mute Clip</button></div>
+
+            <hr class="divider" />
+            <h4>Color &amp; Open-Source Filters</h4>
+            <div class="control-group"><label>Brightness <span id="brightnessVal">100%</span></label><input type="range" id="brightness" min="0" max="200" value="100" /></div>
+            <div class="control-group"><label>Contrast <span id="contrastVal">100%</span></label><input type="range" id="contrast" min="0" max="200" value="100" /></div>
+            <div class="control-group"><label>Saturation <span id="saturationVal">100%</span></label><input type="range" id="saturation" min="0" max="200" value="100" /></div>
+            <div class="control-group"><label>Hue Rotate <span id="hueVal">0°</span></label><input type="range" id="hue" min="0" max="360" value="0" /></div>
+            <div class="control-group"><label>Blur <span id="blurVal">0px</span></label><input type="range" id="blur" min="0" max="20" value="0" /></div>
+            <button id="resetFiltersBtn" class="btn-control full-width">Reset Filters</button>
+
+            <hr class="divider" />
+            <h4>Transitions</h4>
+            <div class="control-group">
+              <label>Intro Transition</label>
+              <select id="transitionIn">
+                <option value="none">None</option><option value="fade">Fade In</option>
+                <option value="slideLeft">Slide Left</option><option value="slideRight">Slide Right</option>
+                <option value="zoomIn">Zoom In</option><option value="whipPan">Whip Pan</option><option value="flash">Flash</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Outro Transition</label>
+              <select id="transitionOut">
+                <option value="none">None</option><option value="fade">Fade Out</option>
+                <option value="slideLeft">Slide Left</option><option value="slideRight">Slide Right</option>
+                <option value="zoomOut">Zoom Out</option><option value="flash">Flash</option>
+              </select>
+            </div>
+            <div class="control-group"><label>Duration <span id="transDurVal">0.6s</span></label><input type="range" id="transDur" min="0.2" max="2" step="0.1" value="0.6" /></div>
+
+            <hr class="divider" />
+            <h4>Effects &amp; Motion</h4>
+            <div class="control-group">
+              <label>Effect Preset</label>
+              <select id="effectPreset">
+                <option value="none">None</option><option value="cinematic">Cinematic Warm</option>
+                <option value="vhs">VHS / Retro</option><option value="glitch">Glitch RGB</option>
+                <option value="noir">B&amp;W Noir</option><option value="vignette">Dark Vignette</option><option value="shake">Camera Shake</option>
+              </select>
+            </div>
+            <div class="control-group"><label>Intensity <span id="effectIntVal">70%</span></label><input type="range" id="effectIntensity" min="0" max="100" value="70" /></div>
+            <div class="control-group"><label>Scale <span id="scaleVal">100%</span></label><input type="range" id="scaleRange" min="50" max="200" value="100" /></div>
+            <div class="control-group"><label>Rotate <span id="rotateVal">0°</span></label><input type="range" id="rotateRange" min="-180" max="180" value="0" /></div>
+            <div class="control-group">
+              <label>Auto Motion</label>
+              <select id="motionPreset">
+                <option value="none">Static</option><option value="slowZoomIn">Slow Zoom In</option><option value="slowZoomOut">Slow Zoom Out</option>
+              </select>
+            </div>
+
+            <hr class="divider" />
+            <h4>Lumetri / Compositing</h4>
+            <div class="control-group"><label>Opacity <span id="opacityVal">100%</span></label><input type="range" id="opacityRange" min="0" max="100" value="100" /></div>
+            <div class="control-group">
+              <label>Blend Mode</label>
+              <select id="blendModeSelect">
+                <option value="source-over">Normal</option><option value="multiply">Multiply</option>
+                <option value="screen">Screen</option><option value="overlay">Overlay</option>
+                <option value="darken">Darken</option><option value="lighten">Lighten</option>
+              </select>
+            </div>
+            <div class="control-group"><label>Vignette <span id="vignetteVal">0%</span></label><input type="range" id="vignetteRange" min="0" max="100" value="0" /></div>
+            <div class="control-group"><label><input type="checkbox" id="duckAudioChk" checked /> Auto-Duck Music Under Dialogue</label></div>
+            <div class="control-group"><label>Markers</label><div id="markerList" class="list-stack"></div></div>
+
+            <div id="textInspector" hidden>
+              <hr class="divider" />
+              <h4>Text+ / Captions</h4>
+              <div class="control-group"><label>Content</label><input type="text" id="textContentInput" /></div>
+              <div class="control-group"><label>Font Size <span id="fontSizeVal">48px</span></label><input type="range" id="fontSizeRange" min="18" max="120" value="48" /></div>
+              <div class="control-group"><label>Color</label><input type="color" id="textColorInput" value="#ffffff" /></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="timeline">
+        <div class="timeline-toolbar">
+          <div class="tool-group">
+            <button id="undoBtn" class="btn-tool">↶ Undo</button>
+            <button id="redoBtn" class="btn-tool">↷ Redo</button>
+            <span class="sep"></span>
+            <button id="splitBtn" class="btn-tool">✂ Split</button>
+            <button id="cutBtn" class="btn-tool">✁ Cut</button>
+            <button id="copyBtn" class="btn-tool">⧉ Copy</button>
+            <button id="pasteBtn" class="btn-tool">📋 Paste</button>
+            <button id="deleteBtn" class="btn-tool danger">🗑 Delete</button>
+            <button id="rippleDelBtn" class="btn-tool danger">Ripple Del</button>
+          </div>
+          <div class="tool-group">
+            <button id="addTextBtn" class="btn-tool">+ Text+</button>
+            <button id="addSubBtn" class="btn-tool">+ Subtitle</button>
+            <button id="freezeBtn" class="btn-tool">❄ Freeze</button>
+            <button id="dupBtn" class="btn-tool">Duplicate</button>
+            <button id="nestBtn" class="btn-tool">Nest</button>
+            <button id="markerBtn" class="btn-tool">📍 Marker</button>
+            <button id="snapBtn" class="btn-tool active">🧲 Magnetic Snap: ON</button>
+          </div>
+        </div>
+        <div class="timeline-scroll" id="timelineScroll">
+          <div class="timeline-canvas" id="timelineCanvas">
+            <div class="ruler-row">
+              <div class="track-header-spacer">Ruler</div>
+              <div class="ruler" id="ruler"></div>
+            </div>
+            <div class="playhead" id="playhead"></div>
+            <div class="tracks">
+              <div class="track-row" data-track="video"><div class="track-label">Video</div><div class="track-lane" id="lane-video"></div></div>
+              <div class="track-row" data-track="text"><div class="track-label">Text</div><div class="track-lane" id="lane-text"></div></div>
+              <div class="track-row" data-track="subtitle"><div class="track-label">Sub</div><div class="track-lane" id="lane-subtitle"></div></div>
+              <div class="track-row" data-track="audio"><div class="track-label">Audio</div><div class="track-lane" id="lane-audio"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- FUSION -->
+    <section id="page-fusion" class="page-view">
+      <div class="fusion-layout">
+        <div class="fusion-canvas-wrap">
+          <div class="fusion-header">Fusion Node Graph (click a node to toggle)</div>
+          <div class="node-graph" id="nodeGraph"></div>
+        </div>
+        <aside class="panel">
+          <h3>Fusion Node Inspector</h3>
+          <p class="hint" id="fusionNodeDesc">Click any node in the graph to toggle or tune it.</p>
+          <div id="fusionNodeControls"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section id="page-color" class="page-view">
+      <div class="color-top">
+        <div class="preview-area"><div class="canvas-wrapper"><canvas id="colorPreviewMirror" width="1280" height="720"></canvas></div></div>
+        <div class="panel scopes-panel">
+          <h3>RGB Parade Scopes</h3>
+          <canvas id="scopeCanvas" width="360" height="220"></canvas>
+          <div class="control-group" style="margin-top:10px;">
+            <label>Color Space</label>
+            <select id="colorSpaceSelect">
+              <option value="rec709">Rec.709</option>
+              <option value="slog3">Sony S-Log3 → Rec.709</option>
+              <option value="hdr">HDR10 Wide Gamut</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="color-wheels-bar">
+        <div class="wheel-card"><h4>Lift</h4><input type="range" id="wheelLift" min="-50" max="50" value="0" /></div>
+        <div class="wheel-card"><h4>Gamma</h4><input type="range" id="wheelGamma" min="-50" max="50" value="0" /></div>
+        <div class="wheel-card"><h4>Gain</h4><input type="range" id="wheelGain" min="-50" max="50" value="0" /></div>
+        <div class="wheel-card"><h4>Offset</h4><input type="range" id="wheelOffset" min="-50" max="50" value="0" /></div>
+        <button id="resetColorWheels" class="btn-tool">Reset Wheels</button>
+      </div>
+    </section>
+
+    <!-- FAIRLIGHT -->
+    <section id="page-fairlight" class="page-view">
+      <div class="fairlight-layout">
+        <div class="mixer-console">
+          <h3>Fairlight Audio Mixer</h3>
+          <div class="mixer-strips">
+            <div class="strip"><div class="strip-title">Dialogue</div><input type="range" id="mixDialogue" orient="vertical" min="0" max="150" value="100" /><span id="mixDialogueVal">100%</span></div>
+            <div class="strip"><div class="strip-title">Music</div><input type="range" id="mixMusic" orient="vertical" min="0" max="150" value="80" /><span id="mixMusicVal">80%</span></div>
+            <div class="strip"><div class="strip-title">SFX</div><input type="range" id="mixSfx" orient="vertical" min="0" max="150" value="90" /><span id="mixSfxVal">90%</span></div>
+            <div class="strip"><div class="strip-title">Master</div><input type="range" id="mixMaster" orient="vertical" min="0" max="150" value="100" /><span id="mixMasterVal">100%</span></div>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3>Loudness</h3>
+          <div class="lufs-box">
+            <div class="lufs-label">Integrated Loudness</div>
+            <div class="lufs-value" id="lufsReadout">-14.0 LUFS</div>
+            <div class="meter-bar"><div class="meter-fill" id="lufsFill"></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PHOTO -->
+    <section id="page-photo" class="page-view">
+      <div class="workspace">
+        <aside class="panel">
+          <h3>Photo Albums &amp; RAW</h3>
+          <label class="import-box"><input type="file" id="photoUpload" accept="image/*" multiple hidden />+ Import Still / RAW</label>
+          <button id="captureFrameBtn" class="btn-control full-width">📸 Grab Frame</button>
+          <div id="photoAlbumList" class="list-stack" style="margin-top:10px;"></div>
+        </aside>
+        <div class="preview-area"><div class="canvas-wrapper"><canvas id="photoCanvas" width="1280" height="720"></canvas></div></div>
+        <aside class="panel">
+          <h3>RAW Profile</h3>
+          <div class="control-group">
+            <select id="rawProfile">
+              <option value="standard">Standard</option><option value="sony">Sony S-Cinetone</option>
+              <option value="canon">Canon Portrait</option><option value="fuji">Fujifilm Chrome</option><option value="nikon">Nikon Vivid</option>
+            </select>
+          </div>
+          <div class="control-group"><label>Exposure</label><input type="range" id="photoExp" min="50" max="150" value="100" /></div>
+          <div class="control-group"><label>Contrast</label><input type="range" id="photoCon" min="50" max="150" value="100" /></div>
+          <button id="exportPhotoBtn" class="btn-primary full-width">Export Still PNG</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DELIVER -->
+    <section id="page-deliver" class="page-view">
+      <div class="deliver-layout premiere-export">
+        <aside class="panel export-sidebar">
+          <h3>Export &amp; Shutter Encoder</h3>
+          <div class="preset-row">
+            <button class="btn-tool preset-btn" data-preset="youtube">YouTube 4K</button>
+            <button class="btn-tool preset-btn" data-preset="reels">Reels/TikTok</button>
+            <button class="btn-tool preset-btn" data-preset="master">ProRes</button>
+          </div>
+          <div class="control-group">
+            <label>Format</label>
+            <select id="exportFormat">
+              <option value="webm" selected>WebM VP9 (Browser Video)</option>
+              <option value="mp4">MP4 (Browser / WebM fallback)</option>
+              <option value="wav">WAV Audio (Browser Direct)</option>
+              <option value="h264">H.264 (.mp4 — FFmpeg)</option>
+              <option value="prores">Apple ProRes 422 HQ (.mov)</option>
+              <option value="mxf">DNxHR SQ (.mxf)</option>
+            </select>
+          </div>
+          <div class="control-group"><label>Output Name</label><input id="deliverName" type="text" value="breezedev-export" /></div>
+          <div class="row-gap" style="margin-top:0;margin-bottom:10px;">
+            <div class="control-group" style="flex:1;margin-bottom:0;">
+              <label>Resolution</label>
+              <select id="deliverRes">
+                <option value="1280x720">1280×720</option>
+                <option value="1920x1080" selected>1920×1080</option>
+                <option value="3840x2160">3840×2160</option>
+                <option value="1080x1920">1080×1920</option>
+              </select>
+            </div>
+            <div class="control-group" style="flex:1;margin-bottom:0;">
+              <label>FPS</label>
+              <select id="deliverFps">
+                <option value="24">24</option><option value="30" selected>30</option><option value="60">60</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group"><label>Bitrate <span id="bitrateVal">16 Mbps</span></label><input type="range" id="bitrateRange" min="4" max="120" value="16" /></div>
+          <button id="addToQueueBtn" class="btn-control full-width">+ Add to Render Queue</button>
+          <button id="exportBtn" class="btn-primary full-width" style="margin-top:8px;">Export Video Now</button>
+        </aside>
+
+        <div class="panel-center export-main">
+          <div class="export-summary-card">
+            <div>
+              <span class="home-kicker">Export Summary</span>
+              <h3 id="exportSummaryTitle" style="margin:4px 0;">WebM VP9 • 1920×1080 • 30 fps</h3>
+              <p class="hint" id="exportCompatNote">Records live canvas directly to video (never JSON).</p>
+            </div>
+            <div class="export-est"><strong id="estFileSize">~30.0 MB</strong><span class="hint">Est. size</span></div>
+          </div>
+          <div class="export-cmd-box">
+            <div class="dual-label">FFmpeg / Shutter Encoder Command</div>
+            <code id="ffmpegCmdPreview"></code>
+            <div class="row-gap">
+              <button id="copyCmdBtn" class="btn-tool">Copy Command</button>
+              <button id="downloadCmdBtn" class="btn-tool">Download .sh Script</button>
+            </div>
+          </div>
+          <h3 style="margin-top:18px;">Render Queue</h3>
+          <div id="renderQueueList" class="list-stack"></div>
+          <button id="startQueueBtn" class="btn-primary" style="margin-top:12px;">▶ Start Batch Render</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="resolve-nav">
+    <button class="nav-tab active" data-page="home">Home</button>
+    <button class="nav-tab" data-page="media">Media</button>
+    <button class="nav-tab" data-page="cut">Cut</button>
+    <button class="nav-tab" data-page="edit">Edit</button>
+    <button class="nav-tab" data-page="edit" data-premiere="true">Premiere</button>
+    <button class="nav-tab" data-page="fusion">Fusion</button>
+    <button class="nav-tab" data-page="color">Color</button>
+    <button class="nav-tab" data-page="fairlight">Fairlight</button>
+    <button class="nav-tab" data-page="photo">Photo</button>
+    <button class="nav-tab" data-page="deliver">Deliver</button>
+  </nav>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-dot"></span>
+        <span>BreezeDev Studio</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-note">© <span id="footerYear">2026</span> BreezeDev Studio. Built for the browser. Your media stays on your device.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
